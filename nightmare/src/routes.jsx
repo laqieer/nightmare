@@ -1,5 +1,6 @@
 import React from 'react';
 import App from './App';
+import loading from './components/Loading';
 import ErrorPage from './components/ErrorPage';
 import { HomeRoutes } from './components/HomePage/routes';
 import { FE1Routes } from './components/Module/FE1/routes';
@@ -19,6 +20,7 @@ export const routes = [
     path: '/',
     element: <App />,
     errorElement: <ErrorPage />,
+    hydrateFallbackElement: loading,
     children: [
       HomeRoutes,
       FE1Routes,

@@ -1,8 +1,11 @@
 import React from 'react';
-import { BrowserRouter } from 'react-router-dom';
-import { render, screen } from '@testing-library/react';
+import {
+  BrowserRouter, MemoryRouter, Route, Routes,
+} from 'react-router-dom';
+import { fireEvent, render, screen } from '@testing-library/react';
 import './matchMedia.mock';
 import App from './App';
+import Toolbar from './components/Toolbar';
 
 test('renders home', async () => {
   render(
@@ -22,4 +25,26 @@ test('renders footer', async () => {
   );
   const textElement = await screen.findByText(/Nightmare 3 ©2022 Created by/);
   expect(textElement).toBeInTheDocument();
+});
+
+test('toolbar navigates within the router', async () => {
+  render(
+    <MemoryRouter initialEntries={['/editor']}>
+      <Routes>
+        <Route path="/" element={<div>Home page</div>} />
+        <Route
+          path="/editor"
+          element={(
+            <Toolbar
+              filename=""
+              onFilenameChange={() => {}}
+              onBufferChange={() => {}}
+            />
+          )}
+        />
+      </Routes>
+    </MemoryRouter>,
+  );
+  fireEvent.click(screen.getByTitle('home'));
+  expect(await screen.findByText('Home page')).toBeInTheDocument();
 });

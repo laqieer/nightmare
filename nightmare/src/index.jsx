@@ -6,17 +6,13 @@ import {
 } from 'react-router-dom';
 import './index.css';
 import reportWebVitals from './reportWebVitals';
-import loading from './components/Loading';
 import { routes } from './routes';
 
 const router = createBrowserRouter(routes, { basename: '/nightmare' });
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <RouterProvider
-      router={router}
-      fallbackElement={loading}
-    />
+    <RouterProvider router={router} />
   </React.StrictMode>,
 );
 
